@@ -24,7 +24,27 @@
                 <div class="card">
                     <h1 class="card-header">Sección: {{seccion}}</h1>
                     <div class="card-body">
-
+                        <div class="row">
+                            {% if productos %}
+                            {% for producto in productos %}
+                            <div class="col-4 my-2">
+                                <div class="card">
+                                    <img src="{{producto.image}}" class="card-img-top" alt="...">
+                                    <div class="card-body">
+                                        <h5 class="card-title">{{producto.nombre}}</h5>
+                                        <p class="card-text my-0"> <b>Descripcion: </b> {{producto.descripcion}}</p>
+                                        <p class="card-text mb-2"> <b>Precio: </b> {{producto.descripcion}}</p>
+                                        <div class="d-grid">
+                                            <a href="#" class="btn btn-primary">Ver detalles</a>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            {% endfor %}
+                            {% else %}
+                            <h3>Esta categoria no cuenta con productos aún</h3>
+                            {% endif %}
+                        </div>
                     </div>
                 </div>
             </div>
